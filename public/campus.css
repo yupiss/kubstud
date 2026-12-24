@@ -1,0 +1,366 @@
+.portal .campus {
+  --paper: #fff;
+  --land: #f1f3ee;
+  --grounds: #e4f0dd;
+  --park: #cbe6c2;
+  --pitch: #afdbb5;
+  --road: #fff;
+  --building: #c0cfc3;
+  --edge: #98ae9c;
+  --label: #536659;
+  --study: #187635;
+  --dorm: #416990;
+  --food: #ae5617;
+  --sport: #7655a2;
+  background: var(--paper);
+  padding: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+html[data-theme="dark"] .campus {
+  --paper: #1c2521;
+  --land: #242e2a;
+  --grounds: #293e32;
+  --park: #2b5137;
+  --pitch: #376447;
+  --road: #49584f;
+  --building: #4f6156;
+  --edge: #62786b;
+  --label: #d3e2d6;
+  --study: #69cd86;
+  --dorm: #86b9ee;
+  --food: #f2ab69;
+  --sport: #c7a5f9;
+  color-scheme: dark;
+}
+.campus [data-group="study"] {
+  --place: var(--study);
+}
+.campus [data-group="dorm"] {
+  --place: var(--dorm);
+}
+.campus [data-group="food"] {
+  --place: var(--food);
+}
+.campus [data-group="sport"] {
+  --place: var(--sport);
+}
+.campus-tools,
+.campus-detail,
+.campus-search,
+.campus-detail a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.campus-tools {
+  padding: 16px 18px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+}
+.campus-search {
+  flex: 1 1 250px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  gap: 9px;
+  padding: 0 13px;
+  min-width: 0;
+}
+.campus-search input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  outline: none;
+}
+.campus-search .icon,
+.campus-search input::placeholder {
+  color: var(--muted);
+}
+.campus-search:focus-within {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px #1ccb0114;
+}
+.campus .filters {
+  margin: 0;
+}
+.campus .filters button {
+  min-height: 36px;
+  font-size: 15px;
+}
+.campus-body {
+  display: grid;
+  grid-template-columns: clamp(260px, 30%, 337px) minmax(0, 1fr);
+}
+.campus-view {
+  grid-area: 1 / 2;
+  min-width: 0;
+}
+.campus-map {
+  height: clamp(480px, 62dvh, 710px);
+  background: var(--land);
+  position: relative;
+  overflow: hidden;
+}
+.campus-plan {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.campus-plan:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: -3px;
+}
+.campus-plan:active {
+  cursor: grabbing;
+}
+.campus-land {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.campus-grounds {
+  fill: var(--grounds);
+  stroke: var(--edge);
+  stroke-width: 1.6;
+}
+.campus-park {
+  fill: var(--park);
+}
+.campus-pitch {
+  fill: var(--pitch);
+  stroke: var(--road);
+  stroke-width: 1.5;
+}
+.campus-street,
+.campus-road,
+.campus-walk {
+  fill: none;
+  stroke: var(--road);
+}
+.campus-street {
+  stroke-width: 11;
+}
+.campus-road {
+  stroke-width: 7;
+}
+.campus-walk {
+  stroke-width: 3;
+}
+.campus-building,
+.campus-land [data-place] {
+  fill: var(--building);
+  stroke: var(--edge);
+}
+.campus-land [data-match="true"] {
+  stroke: var(--place);
+  fill: color-mix(in srgb, var(--place) 32%, var(--paper));
+  stroke-width: 1.5;
+  cursor: pointer;
+}
+.campus-land [data-selected="true"],
+.campus-land [data-match="true"]:hover {
+  fill: var(--place);
+  stroke-width: 3;
+}
+.campus-land text {
+  fill: var(--label);
+  font-size: 18px;
+  font-weight: 500;
+  paint-order: stroke;
+  stroke: var(--road);
+  stroke-width: 5;
+  pointer-events: none;
+}
+.campus-pin {
+  cursor: pointer;
+  color: var(--place);
+}
+.campus-pin rect {
+  fill: var(--paper);
+  stroke: var(--place);
+  stroke-width: 1.5;
+}
+.campus-pin text {
+  fill: currentColor;
+  text-anchor: middle;
+  font-weight: 600;
+  font-size: 14px;
+}
+.campus-pin text,
+.campus-pin .icon {
+  pointer-events: none;
+}
+.portal .campus-pin .icon {
+  width: 18px;
+  height: 18px;
+}
+.campus-pin:is(:hover, [data-selected="true"]) {
+  color: var(--paper);
+}
+.campus-pin:is(:hover, [data-selected="true"]) rect {
+  fill: var(--place);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+.campus-controls {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  gap: 5px;
+}
+.campus-controls .square {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--paper);
+  color: inherit;
+  box-shadow: 0 2px 7px #13271512;
+}
+.campus-controls .square:hover:not(:disabled) {
+  background: var(--leaf);
+  color: var(--forest);
+}
+.campus-controls .square:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.campus-credit {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-size: 12px;
+  background: var(--paper);
+  padding: 3px 8px;
+  border-top-left-radius: 8px;
+}
+.campus-credit a:hover,
+.campus-detail a:hover {
+  text-decoration: underline;
+}
+.campus-detail {
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  min-height: 78px;
+  justify-content: space-between;
+}
+.campus-detail small {
+  display: block;
+  font-size: 14px;
+}
+.campus-detail > small {
+  text-align: right;
+  max-width: 34ch;
+}
+.portal .campus-detail a {
+  color: var(--forest);
+  font-weight: 500;
+  font-size: 15px;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.portal .campus-detail .icon {
+  width: 17px;
+}
+.campus-list {
+  grid-area: 1 / 1;
+  height: 0;
+  min-height: 100%;
+  padding: 8px;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.campus-result {
+  width: 100%;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  text-align: left;
+  justify-content: flex-start;
+  min-height: 56px;
+}
+.campus-result:hover {
+  background: color-mix(in srgb, var(--place) 6%, var(--paper));
+}
+.campus-result[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--place) 12%, var(--paper));
+}
+.campus-key {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 35px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--place);
+  background: color-mix(in srgb, var(--place) 10%, var(--paper));
+}
+.portal .campus-key .icon {
+  width: 18px;
+}
+.portal .campus-result > .icon {
+  width: 16px;
+  color: var(--muted);
+  margin-left: auto;
+}
+.campus-result[aria-pressed="true"] .campus-key {
+  background: var(--place);
+  color: var(--paper);
+}
+.campus-empty {
+  padding: 14px;
+}
+@container (max-width: 735px) {
+  .campus-body {
+    display: block;
+  }
+  .campus-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+    gap: 8px;
+  }
+  .campus .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .campus .filters button {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+  .campus-map {
+    height: clamp(310px, 48dvh, 490px);
+  }
+  .campus-detail {
+    padding: 12px 16px;
+  }
+  .campus-list {
+    height: auto;
+    min-height: 0;
+    max-height: 370px;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+@container (max-width: 475px) {
+  .campus-detail {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  .campus-detail > small {
+    text-align: left;
+    max-width: none;
+  }
+  .campus-controls {
+    top: 8px;
+    right: 8px;
+  }
+}

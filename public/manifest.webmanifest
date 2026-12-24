@@ -1,0 +1,17 @@
+{
+  "id": "/schedule.html",
+  "name": "КубСтуд",
+  "short_name": "КубСтуд",
+  "description": "Расписание занятий КубГАУ с доступом к просмотренным группам без интернета.",
+  "lang": "ru",
+  "start_url": "/schedule.html",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#1ccb01",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

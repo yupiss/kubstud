@@ -1,0 +1,210 @@
+.wordmark,
+.portal a.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 25px;
+  letter-spacing: -0.65px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.wordmark img {
+  width: 39px;
+  height: 39px;
+}
+.rail .wordmark {
+  padding: 6px 12px;
+}
+.theme-switch {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  margin-right: 8px;
+}
+.theme-switch span {
+  display: none;
+}
+.guest-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  color: #14740a;
+  background: #ebfae9;
+  font-weight: 500;
+  text-decoration: none;
+}
+.guest-entry .icon {
+  width: 17px;
+}
+.guest-entry:hover {
+  background: #d9f5d5;
+}
+[data-density="compact"] .portal {
+  --gap: 14px;
+}
+[data-density="compact"] .panel {
+  padding: 16px;
+}
+[data-density="compact"] :is(.lesson-row, .task) {
+  padding-block: 10px;
+}
+[data-density="compact"] .week button {
+  padding-block: 5px;
+}
+[data-density="compact"] .row-copy {
+  gap: 2px;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #edf5f0;
+  --link: #82e775;
+  --surface: #1c2621;
+  --field: #131c17;
+  --line: #33433a;
+  --muted: #adbbb3;
+  --leaf: #223f2a;
+  --forest: #89e87c;
+}
+[data-theme="dark"] body {
+  background: #101713;
+  color: var(--ink);
+}
+[data-theme="dark"] .portal {
+  --muted: #adbbb3;
+  --line: #33433a;
+  --leaf: #223f2a;
+  --forest: #89e87c;
+}
+[data-theme="dark"]
+  :is(
+    .panel,
+    .rail,
+    .help,
+    dialog,
+    [role="listbox"],
+    .quiet,
+    .square,
+    .filters,
+    .close
+  ) {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+[data-theme="dark"]
+  :is(.field, .portal form input, .portal form .choose-date, .portal form textarea) {
+  background: var(--field);
+  border-color: var(--line);
+  color: var(--ink);
+  color-scheme: dark;
+}
+[data-theme="dark"]
+  :is(.field:focus-within, .portal form input:focus, .portal form textarea:focus) {
+  border-color: var(--green);
+}
+[data-theme="dark"] :is(.field input, .row-copy strong, .week strong, .empty strong) {
+  color: var(--ink);
+}
+[data-theme="dark"] :is(.field input::placeholder, .reveal) {
+  color: var(--muted);
+}
+[data-theme="dark"] input::placeholder {
+  color: #9baaa1;
+}
+[data-theme="dark"]
+  :is(
+    .rail nav a,
+    .rail-bottom > *,
+    .portal form label,
+    dialog p,
+    .feedback p,
+    footer,
+    #switcher .label > :first-child
+  ) {
+  color: var(--muted);
+}
+[data-theme="dark"]
+  :is(
+    .rail nav a[aria-current],
+    .rail nav a[aria-current] .icon,
+    footer a,
+    li[aria-selected="true"],
+    .link:hover
+  ) {
+  color: var(--forest);
+}
+[data-theme="dark"]
+  :is(
+    .quiet:hover,
+    .square:hover,
+    .rail nav a:hover,
+    .rail-bottom > :hover,
+    li.active,
+    li:hover,
+    .filters button:hover,
+    .lesson-task:hover,
+    .guest-entry,
+    .theme-switch:hover,
+    .countdown
+  ) {
+  color: var(--forest);
+  background: var(--leaf);
+}
+[data-theme="dark"] .spotlight {
+  background: #1a3323;
+  border-color: #294731;
+  color: var(--ink);
+}
+[data-theme="dark"] .spotlight :is(.meta, p, .hero-label) {
+  color: #c2eac5;
+}
+[data-theme="dark"] .flower {
+  mix-blend-mode: normal;
+  opacity: 0.68;
+}
+[data-theme="dark"] .garden {
+  opacity: 0.42;
+}
+[data-theme="dark"] .week [aria-pressed="true"] strong {
+  color: #113509;
+}
+[data-theme="dark"] .lesson .row-copy {
+  border-color: #416047;
+}
+[data-theme="dark"] .current .row-copy {
+  border-color: var(--green);
+}
+[data-theme="dark"]
+  :is(.portal .form-error:not(:empty), #error, #details-error, .late) {
+  color: #ffaba7;
+}
+[data-theme="dark"] .danger {
+  color: #ffb9b0;
+  background: #432722;
+}
+[data-theme="dark"] .primary {
+  color: #0c290b;
+}
+@media (max-width: 960px) {
+  .portal .rail .wordmark {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .wordmark,
+  .portal a.wordmark {
+    font-size: 21px;
+    gap: 6px;
+  }
+  .wordmark img {
+    width: 32px;
+    height: 32px;
+  }
+  header .help {
+    padding-inline: 10px;
+  }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет — КубСтуд</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <meta name="theme-color" content="#1ccb01">
+  <script src="/theme.js"></script>
+  <script type="module" src="/pwa.js"></script>
+  <link rel="icon" href="/logo_mobile_white.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/cabinet.css">
+  <link rel="stylesheet" href="/features.css">
+  <link rel="stylesheet" href="/campus.css">
+  <link rel="stylesheet" href="/theme.css">
+  <script type="module" src="/cabinet.js"></script>
+</head>
+<body class="portal">
+  <aside class="rail">
+    <a class="wordmark" href="#home">
+      <img src="/logo_mobile_white.png" alt="">КубСтуд
+    </a>
+    <nav aria-label="Личный кабинет">
+      <a href="#home"><svg class="icon" aria-hidden="true"><use href="/icons.svg#layout-dashboard"/></svg>Главная</a>
+      <a href="#schedule"><svg class="icon" aria-hidden="true"><use href="/icons.svg#calendar-days"/></svg>Расписание</a>
+      <a href="#tasks"><svg class="icon" aria-hidden="true"><use href="/icons.svg#list-checks"/></svg>Задания<span id="task-count"></span></a>
+      <a href="#campus"><svg class="icon" aria-hidden="true"><use href="/icons.svg#map"/></svg>Кампус</a>
+      <a href="#attendance"><svg class="icon" aria-hidden="true"><use href="/icons.svg#chart-no-axes-column"/></svg>Посещаемость</a>
+      <a href="#friends"><svg class="icon" aria-hidden="true"><use href="/icons.svg#users-round"/></svg>Друзья</a>
+      <a href="#profile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#user-round"/></svg>Профиль</a>
+      <a href="#more"><svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"/></svg>Ещё</a>
+    </nav>
+    <div class="rail-bottom">
+      <a href="/schedule.html"><svg class="icon" aria-hidden="true"><use href="/icons.svg#search"/></svg>Найти группу</a>
+      <button data-theme-toggle aria-label="Сменить тему"></button>
+      <button data-action="logout"><svg class="icon" aria-hidden="true"><use href="/icons.svg#log-out"/></svg>Выйти</button>
+    </div>
+  </aside>
+  <main class="workspace">
+    <div class="topbar">
+      <div class="intro">
+        <h1 id="heading">Личный кабинет</h1>
+        <p id="subtitle"></p>
+      </div>
+      <button class="square" data-action="alerts" aria-label="Уведомления" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#bell"/></svg>
+      </button>
+      <a href="#profile" class="avatar" aria-label="Открыть профиль"></a>
+    </div>
+    <div id="page" aria-live="polite"><p class="muted">Загружаем КубСтуд…</p></div>
+    <div id="status" role="status" hidden></div>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="panel-heading">
+      <h2 id="editor-title"></h2>
+      <button type="button" class="square" data-action="close" aria-label="Закрыть">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#x"/></svg>
+      </button>
+    </div>
+    <div id="editor-content"></div>
+    <p class="form-error" role="alert"></p>
+  </dialog>
+  <dialog id="date-dialog" aria-label="Выберите дату">
+    <div id="date-month"></div>
+    <div class="date-shortcuts">
+      <button type="button" class="quiet" data-offset="0">Сегодня</button>
+      <button type="button" class="quiet" data-offset="1">Завтра</button>
+      <button type="button" class="text-action" id="date-cancel">Отмена</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1ccb01">
+  <title>Расписание КубГАУ — КубСтуд</title>
+  <link rel="icon" href="/logo_mobile_white.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/cabinet.css">
+  <link rel="stylesheet" href="/features.css">
+  <link rel="stylesheet" href="/theme.css">
+  <script type="module" src="/guest.js"></script>
+</head>
+<body class="portal guest">
+  <main class="workspace">
+    <div class="topbar">
+      <a class="wordmark" href="/schedule.html"><img src="/logo_mobile_white.png" alt="">КубСтуд</a>
+      <button class="theme-switch" data-theme-toggle aria-label="Сменить тему"></button>
+      <a class="quiet" href="/">Войти</a>
+    </div>
+    <section class="panel lookup">
+      <div>
+        <h1>Расписание КубГАУ</h1>
+        <p class="muted">Текущая и следующая недели · Краснодар</p>
+      </div>
+      <form id="lookup">
+        <label><span class="combo">
+          <input name="group" required maxlength="32" aria-label="Учебная группа" placeholder="Группа, например ПИ2604">
+          <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron-down"/></svg>
+        </span></label>
+        <button class="accent">Показать</button>
+      </form>
+    </section>
+    <p id="notice-guest" class="muted" role="status"></p>
+    <div id="page" aria-live="polite"></div>
+    <div class="guest-bottom">
+      <span class="muted">КубСтуд — независимый студенческий проект</span>
+      <button class="text-action" data-action="install">Установить приложение</button>
+    </div>
+  </main>
+  <dialog id="lesson-info">
+    <h2></h2><p></p><p></p><p></p>
+    <form method="dialog"><button class="quiet">Закрыть</button></form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" fill="none" stroke="#73bc64" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="petal">
+      <path d="M-10-52C-13-72-29-91-11-125Q-2-141-4-153C3-145 16-134 19-109C22-83 12-74 8-52Z" fill="#fbfff8"/>
+      <path d="M-9-55Q-21-113-8-126C-16-90 0-89-4-142Q8-107 1-78Q15-101 11-128Q23-93 7-52Z" fill="#def5d3" stroke="none"/>
+      <path d="M-6-65C-1-84-15-107-7-128M-10-70Q-19-103-12-114M-5-64C13-95-5-125-3-144M3-69Q15-109 4-133M7-71Q19-102 13-119M-2-72Q1-94-5-113" stroke-width=".72"/>
+    </g>
+    <g id="fan">
+      <use href="#petal"/>
+      <use href="#petal" transform="rotate(14) scale(-.94 .94)"/>
+      <use href="#petal" transform="rotate(29) scale(1 1.05)"/>
+      <use href="#petal" transform="rotate(44) scale(1.1 .93)"/>
+      <use href="#petal" transform="rotate(59) scale(-1 1)"/>
+      <use href="#petal" transform="rotate(76) scale(1.12 .98)"/>
+    </g>
+    <g id="petals">
+      <use href="#fan"/>
+      <use href="#fan" transform="rotate(90)"/>
+      <use href="#fan" transform="rotate(180)"/>
+      <use href="#fan" transform="rotate(270)"/>
+    </g>
+    <g id="centers">
+      <path id="spiral" d="M0 0Q22-4 31-52"/>
+      <use href="#spiral" transform="rotate(10)"/>
+      <use href="#spiral" transform="rotate(20)"/>
+      <use href="#spiral" transform="rotate(30)"/>
+      <use href="#spiral" transform="rotate(40)"/>
+      <use href="#spiral" transform="rotate(50)"/>
+    </g>
+    <g id="seeds">
+      <use href="#centers"/>
+      <use href="#centers" transform="rotate(60)"/>
+      <use href="#centers" transform="rotate(120)"/>
+      <use href="#centers" transform="rotate(180)"/>
+      <use href="#centers" transform="rotate(240)"/>
+      <use href="#centers" transform="rotate(300)"/>
+    </g>
+    <g id="flower">
+      <use href="#petals" transform="rotate(8) scale(.91)" fill="#eafae2"/>
+      <use href="#petals"/>
+      <circle r="69" fill="#e2f7d9"/>
+      <circle r="65" stroke-dasharray="1 4" stroke-width="7"/>
+      <circle r="61" fill="#f7fff1"/>
+      <use href="#seeds" stroke-width="1.2"/>
+      <use href="#seeds" transform="scale(1 -1)" stroke-width="1.2"/>
+      <circle r="57" stroke-width="4" stroke-dasharray="1 4"/>
+      <circle r="50" stroke-width="3.2" stroke-dasharray="1 5"/>
+      <circle r="42" stroke-width="3" stroke-dasharray="1 6"/>
+      <circle r="34" stroke-width="2" stroke-dasharray="1 6"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 0C-17-20-27-62-68-65L-65-60Q-94-67-111-58L-106-56Q-135-51-148-38L-142-37Q-166-31-178-15L-172-16C-184-6-198 6-221 11C-189 12-177 25-152 25L-155 29Q-134 39-116 37L-119 41Q-79 53-63 44L-64 48C-27 57-16 19 0 0Z" fill="#effbe7"/>
+      <path d="M-3 1C-52-33-150-27-221 11Q-182 6-133 16Q-145 11-153 3Q-108 9-92 28Q-101 11-112 1Q-94-2-58 28L-77-2Q-44 18-36 28Q-36 16-45 5Q-17 3-3 1Z" fill="#d3efc5" stroke="none"/>
+      <path d="M-1 0Q-98-39-212 10Q-94-33-2 3Z" fill="#c6ebb6"/>
+      <path d="M-22-7Q-37-39-64-56M-33-10Q-55-39-95-56M-59-15Q-83-38-131-43M-86-16Q-119-34-157-29M-123-14Q-154-17-181-7M-18-2Q-22 24-45 41M-41-8Q-67 30-91 39M-68-12Q-101 21-137 29M-94-12Q-124 12-167 21M-133-8Q-152 4-183 13"/>
+      <path d="M-15-4Q-25-31-49-40M-26-8Q-43-29-71-44M-45-12Q-61-32-98-46M-50-13Q-79-37-115-40M-67-15Q-92-32-127-37M-77-15Q-110-31-137-34M-102-16Q-131-25-153-23M-116-15Q-147-21-162-19M-24-3Q-31 21-58 39M-29-5Q-47 29-68 36M-36-7Q-42 12-65 29M-51-10Q-71 19-102 35M-60-11Q-81 16-112 28M-74-12Q-104 16-132 23M-85-12Q-105 6-152 21M-104-11Q-126 5-159 15M-116-10Q-140 5-163 10" stroke-width=".7"/>
+    </g>
+    <g id="floret">
+      <path d="M0 0Q-20 0-24-27Q-4-24 0 0Z" fill="#ddf7d5"/>
+      <path d="M3 5Q-4-8-17-20" stroke-width=".85"/>
+    </g>
+  </defs>
+  <g opacity=".41">
+    <path d="M515 650Q339 463 209 461L211 454Q331 440 521 627Z" fill="#c8efbf"/>
+    <use href="#flower" transform="translate(188 439) rotate(42) scale(.57 .63)"/>
+    <use href="#leaf" transform="translate(400 553) rotate(-34) scale(1.3 1.12)"/>
+    <use href="#leaf" transform="translate(420 383) rotate(122) scale(1.2 1.3)"/>
+  </g>
+  <g opacity=".68">
+    <path d="M431 625Q433 397 315 217L327 213Q461 403 454 633Z" fill="#e2f9d8"/>
+    <path d="M439 621Q443 396 321 215M449 622Q452 444 356 273"/>
+    <path d="M415 472Q445 405 506 380L509 387Q451 416 416 488Z" fill="#d7f1cd"/>
+    <path d="M425 528Q373 444 296 409L292 414Q382 464 427 546Z" fill="#e6f9de"/>
+    <use href="#leaf" transform="translate(316 420) rotate(14) scale(.92 1.05)"/>
+    <use href="#leaf" transform="translate(455 430) rotate(25) scale(-1.1 1.25)"/>
+    <use href="#flower" transform="translate(320 241) rotate(-26) scale(.98 1.08)"/>
+    <use href="#floret" transform="translate(134 244) rotate(-20) scale(.8)"/>
+    <use href="#floret" transform="translate(418 74) rotate(67) scale(.64)"/>
+    <use href="#floret" transform="translate(81 513) rotate(-94) scale(.7)"/>
+  </g>
+  <g opacity=".8">
+    <path d="M456 652Q405 551 278 538L281 545Q389 569 427 654" fill="#e4fade"/>
+    <use href="#leaf" transform="translate(333 552) rotate(-12) scale(1.22 1.36)"/>
+    <use href="#leaf" transform="translate(407 602) rotate(-35) scale(1.05 .95)"/>
+    <use href="#leaf" transform="translate(441 555) rotate(36) scale(-1.2 1.55)"/>
+  </g>
+</svg>

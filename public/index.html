@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход в аккаунт — КубСтуд</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <meta name="theme-color" content="#1ccb01">
+  <script src="/theme.js"></script>
+  <script type="module" src="/pwa.js"></script>
+  <link rel="icon" href="/logo_mobile_white.png">
+  <link rel="preload" href="/fonts/SF-Pro-Rounded-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/theme.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="person" viewBox="0 0 24 24">
+      <circle cx="12" cy="7.4" r="4.2"/>
+      <path d="M4.3 20.5v-1c0-3.1 3.1-5 7.7-5s7.7 1.9 7.7 5v1"/>
+    </symbol>
+    <symbol id="lock" viewBox="0 0 24 24">
+      <rect x="4.4" y="10" width="15.2" height="11.2" rx="3.3"/>
+      <path d="M7.4 10V7.5a4.6 4.6 0 0 1 9.2 0V10M12 14.7v2"/>
+    </symbol>
+    <symbol id="eye" viewBox="0 0 24 24">
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+      <circle cx="12" cy="12" r="3.2"/>
+    </symbol>
+    <symbol id="eye-off" viewBox="0 0 24 24">
+      <path d="m3 3 18 18M9.5 5.3A10 10 0 0 1 12 5c6.5 0 10 7 10 7a22 22 0 0 1-3.1 4M6 7c-2.6 2-4 5-4 5s3.5 7 10 7a9 9 0 0 0 4.6-1.2M10 10a3 3 0 0 0 4 4"/>
+    </symbol>
+    <symbol id="building" viewBox="0 0 24 24">
+      <path d="m2.6 8.5 8.6-5.2a1.6 1.6 0 0 1 1.6 0l8.6 5.2a.8.8 0 0 1-.4 1.5H3a.8.8 0 0 1-.4-1.5ZM5.2 12.7v5M9.7 12.7v5M14.3 12.7v5M18.8 12.7v5M2.7 21h18.6"/>
+    </symbol>
+    <symbol id="books" viewBox="0 0 24 24">
+      <path d="M12 6Q7.6 3.2 3.4 4.6A1.4 1.4 0 0 0 2.5 6v12a1 1 0 0 0 1.3 1c2.9-.9 5.3-.6 8.2 1 2.9-1.6 5.3-1.9 8.2-1a1 1 0 0 0 1.3-1V6a1.4 1.4 0 0 0-.9-1.4Q16.4 3.2 12 6Zm0 0v14"/>
+    </symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="question" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.7 2.5Q12 12.6 12 14M12 17h.01"/>
+    </symbol>
+  </svg>
+  <div class="garden" aria-hidden="true">
+    <img class="wheat" src="/wheat.svg" alt="">
+    <img class="sunflower" src="/sunflower.svg" alt="">
+  </div>
+  <header>
+    <a class="wordmark" href="/schedule.html"><img src="/logo_mobile_white.png" alt="">КубСтуд</a>
+    <button class="theme-switch" data-theme-toggle aria-label="Сменить тему" type="button"></button>
+    <button class="help" type="button" aria-haspopup="dialog">
+      <svg class="icon" aria-hidden="true"><use href="#question"/></svg>Помощь
+    </button>
+  </header>
+  <main>
+    <section class="card" aria-labelledby="title">
+      <img class="emblem" src="/logo_mobile_white.png" width="61" height="61" alt="">
+      <h1 id="title">
+        <span class="label">Вход в аккаунт</span>
+        <span class="label" aria-hidden="true">Регистрация</span>
+      </h1>
+      <form id="auth" method="post" novalidate>
+        <label class="field">
+          <svg class="icon" aria-hidden="true"><use href="#person"/></svg>
+          <input id="username" aria-label="Логин" placeholder="Логин" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" required>
+        </label>
+        <label class="field">
+          <svg class="icon" aria-hidden="true"><use href="#lock"/></svg>
+          <input id="password" aria-label="Пароль" placeholder="Пароль" autocomplete="current-password" type="password" maxlength="128" required>
+          <button type="button" class="reveal" aria-label="Показать пароль">
+            <svg class="icon" aria-hidden="true"><use href="#eye"/></svg>
+          </button>
+        </label>
+        <div class="picker">
+          <label class="field">
+            <svg class="icon" aria-hidden="true"><use href="#building"/></svg>
+            <input role="combobox" aria-expanded="false" aria-controls="faculties" aria-autocomplete="list" id="faculty" aria-label="Факультет" placeholder="Факультет" autocomplete="off" spellcheck="false" required>
+            <svg class="icon caret" aria-hidden="true"><use href="#chevron"/></svg>
+          </label>
+          <ul role="listbox" aria-label="Факультеты и институты" id="faculties" hidden></ul>
+        </div>
+        <div class="picker">
+          <label class="field">
+            <svg class="icon" aria-hidden="true"><use href="#books"/></svg>
+            <input role="combobox" aria-expanded="false" aria-controls="courses" id="course" aria-label="Курс" placeholder="Курс" autocomplete="off" readonly aria-required="true">
+            <svg class="icon caret" aria-hidden="true"><use href="#chevron"/></svg>
+          </label>
+          <ul role="listbox" aria-label="Курсы" id="courses" hidden></ul>
+        </div>
+        <div class="actions">
+          <button class="primary" type="submit">
+            <span class="label"><span>Войти</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+            <span class="label" aria-hidden="true"><span>Продолжить</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          </button>
+        </div>
+      </form>
+      <div class="feedback">
+        <p id="error" role="alert"></p>
+        <p id="notice" hidden>Не используйте пароль от аккаунта КубГАУ.</p>
+        <hr>
+      </div>
+      <div id="switcher">
+        <button type="button" class="link">
+          <span class="label"><span>Нет аккаунта?</span> <span>Зарегистрироваться</span></span>
+          <span class="label" aria-hidden="true"><span>Уже есть аккаунт?</span> <span>Войти</span></span>
+        </button>
+      </div>
+      <a class="guest-entry" href="/schedule.html">Расписание без регистрации
+        <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </section>
+    <section id="student" class="card" aria-labelledby="student-title" hidden>
+      <img class="emblem" src="/logo_mobile_white.png" width="61" height="61" alt="">
+      <h1 id="student-title">Данные студента</h1>
+      <form id="details" method="post">
+        <label>Фамилия, имя и отчество
+          <span class="field"><input id="full-name" autocomplete="name" maxlength="120" required placeholder="Фамилия Имя Отчество"></span>
+        </label>
+        <label>Учебная группа
+          <span class="field">
+            <input id="group-name" maxlength="32" required placeholder="Например, ПИ2604" autocomplete="off">
+            <svg class="icon caret" aria-hidden="true"><use href="#chevron"/></svg>
+          </span>
+        </label>
+        <p id="details-error" role="alert"></p>
+        <button class="primary" type="submit">Зарегистрироваться</button>
+      </form>
+      <button class="link" id="back" type="button">Назад</button>
+    </section>
+  </main>
+  <footer>
+    <span>Сайт разработал <a href="https://telegram.org/" target="_blank" rel="noopener noreferrer" aria-label="Глеб Ильин в Telegram (откроется в новой вкладке)">Глеб Ильин</a></span>
+    <span>Студент 1-го курса факультета прикладной информатики</span>
+  </footer>
+  <dialog id="help" aria-labelledby="help-title">
+    <button class="close" type="button" aria-label="Закрыть">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <h2 id="help-title">Помощь со входом</h2>
+    <p>Это самостоятельный студенческий проект. Вход через учётную запись университета не подключён.</p>
+    <p>При первом посещении нажмите «Зарегистрироваться». Придумайте логин и отдельный пароль длиной от 8 символов.</p>
+    <p>Выберите факультет и курс. При следующем входе их можно изменить. Чтобы найти факультет, начните вводить его название.</p>
+    <a class="link" href="https://kubsau.ru/" target="_blank" rel="noopener noreferrer">Официальный сайт КубГАУ ↗</a>
+  </dialog>
+</body>
+</html>
